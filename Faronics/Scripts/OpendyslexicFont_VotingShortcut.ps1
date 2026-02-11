@@ -1,29 +1,17 @@
 # URLs of the zip files
-$ChromeZip = "https://github.com/firebird5589/VariousFiles/raw/refs/heads/main/ChromeBookmarks(RemovePcut).zip"
-$EdgeZip = "https://github.com/firebird5589/VariousFiles/raw/refs/heads/main/EdgeBookmarks(RemovePcut).zip"
-
-# URLs of the Backgroung Image file
-$BackgroundImage = "https://github.com/firebird5589/VariousFiles/raw/refs/heads/main/Lincolnshire_Background.jpg"
+$OpenDyslexicfontZip = "https://github.com/GLL-IT/Libraries/raw/refs/heads/main/Faronics/Files/OpenDyslexic(Windows).zip"
+$RegistertovoteZip = "https://github.com/GLL-IT/Libraries/raw/refs/heads/main/Faronics/Files/Registertovote.zip"
 
 # Download locations for zip files
-$downloadChromeLocation = "D:\Downloads\ChromeBookmarks(RemovePcut).zip"
-$downloadEdgeLocation = "D:\Downloads\EdgeBookmarks(RemovePcut).zip"
-
-# Download locations for Background Image
-$downloadBackgroudImageLocation = "C:\InstallationFiles\Lincolnshire_Background.jpg"
+$downloadOpenDyslexicfontLocation = "D:\Downloads\OpenDyslexic(Windows).zip"
+$downloadRegistertovoteLocation = "D:\Downloads\Registertovote.zip"
 
 # Extraction location for zip files
 $extractLocation = "D:\Downloads\"
 
-# Bookmarks locations
-$ChromeLocation = "C:\Users\User\AppData\Local\Google\Chrome\User Data\Default\Bookmarks"
-$EdgeLocation = "C:\Users\User\AppData\Local\Microsoft\Edge\User Data\Default"
-
-# URL for UpdateWallpaper Powershell Script
-$UpdateWallpaperURL = "https://raw.githubusercontent.com/firebird5589/VariousScripts/refs/heads/main/UpdateWallpaper.ps1"
-
-# Download location for UpdateWallpaper Powershell Script
-$DownloadScriptLocation = "C:\InstallationFiles\UpdateWallpaper.ps1"
+# Item locations
+$OpenDyslexicfontLocation = "C:\Window\Fonts"
+$RegistertovoteLocation = "C:\Users\User\Desktop"
 
 # Function to download and extract bookmarks
 function DownloadAndExtract {
@@ -53,13 +41,13 @@ function CleanUpDownloads {
     }
 }
 
-# Download, extract, and clean up for Edge
-if (DownloadAndExtract -zipUrl $EdgeZip -downloadLocation $downloadEdgeLocation -extractLocation $extractLocation) {
+# Download, extract, and clean up for OpenDyslexicfont
+if (DownloadAndExtract -zipUrl $OpenDyslexicfontZip -downloadLocation $downloadOpenDyslexicfontLocation -extractLocation $extractLocation) {
     try {
-        Copy-Item -Path "$extractLocation\Bookmarks" -Destination $EdgeLocation -Force -ErrorAction Stop
-        Write-Output "Successfully copied Edge bookmarks"
+        Copy-Item -Path "$extractLocation" -Destination $OpenDyslexicfontLocation -Force -ErrorAction Stop
+        Write-Output "Successfully copied OpenDyslexicfont"
     } catch {
-        Write-Host "Failed to copy Edge bookmarks: $_"
+        Write-Host "Failed to copy OpenDyslexicfont: $_"
     }
     CleanUpDownloads
 }
