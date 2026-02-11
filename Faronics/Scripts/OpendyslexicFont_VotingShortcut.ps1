@@ -1,7 +1,3 @@
-########################################################################################################################################
-# Originally set to add new bookmarks but recently adjusted to remove the PaperCut bookmark to go with the iCAM/PaperCut removal tasks #
-########################################################################################################################################
-
 # URLs of the zip files
 $ChromeZip = "https://github.com/firebird5589/VariousFiles/raw/refs/heads/main/ChromeBookmarks(RemovePcut).zip"
 $EdgeZip = "https://github.com/firebird5589/VariousFiles/raw/refs/heads/main/EdgeBookmarks(RemovePcut).zip"
