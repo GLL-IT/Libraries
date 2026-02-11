@@ -7,10 +7,13 @@ $downloadOpenDyslexicfontLocation = "D:\Downloads\OpenDyslexic(Windows).zip"
 $downloadRegistertovoteLocation = "D:\Downloads\Registertovote.zip"
 
 # Extraction location for zip files
-$extractLocation = "D:\Downloads\"
+$extractLocation = "D:\Downloads\Files\"
+
+# Cleanup Downloads Folder
+$DownloadsFolder = "D:\Downloads"
 
 # Item locations
-$OpenDyslexicfontLocation = "C:\Window\Fonts"
+$OpenDyslexicfontLocation = "C:\Windows\Fonts\"
 $RegistertovoteLocation = "C:\Users\User\Desktop"
 
 # Function to download and extract bookmarks
@@ -34,7 +37,7 @@ function DownloadAndExtract {
 # Function to clean up download folder
 function CleanUpDownloads {
     try {
-        Get-ChildItem -Path $extractLocation -File -Recurse | ForEach-Object { $_.Delete() }
+        Get-ChildItem -Path $DownloadsFolder -File -Recurse | ForEach-Object { $_.Delete() }
         Write-Output "Successfully cleaned up downloads"
     } catch {
         Write-Host "Failed to clean up downloads: $_"
@@ -44,12 +47,40 @@ function CleanUpDownloads {
 # Download, extract, and clean up for OpenDyslexicfont
 if (DownloadAndExtract -zipUrl $OpenDyslexicfontZip -downloadLocation $downloadOpenDyslexicfontLocation -extractLocation $extractLocation) {
     try {
-        Copy-Item -Path "$extractLocation" -Destination $OpenDyslexicfontLocation -Force -ErrorAction Stop
+        Copy-Item -Path "$extractLocation\*" -Destination $OpenDyslexicfontLocation -Recurse -Force -ErrorAction Stop -Verbose
         Write-Output "Successfully copied OpenDyslexicfont"
     } catch {
         Write-Host "Failed to copy OpenDyslexicfont: $_"
+    
     }
     CleanUpDownloads
+}
+
+#Might be needed to register the Font
+function WriteLog
+{
+Param ([string]$LogString)
+$Stamp = (Get-Date).toString("yyyy/MM/dd HH:mm:ss")
+$LogMessage = "$Stamp $LogString"
+Add-content $LogFile -value $LogMessage
+}
+$Logfile = "D:\Downloads\posh_font_install.log"
+$SourceFolder = "D:\Downloads\Files"
+Add-Type -AssemblyName System.Drawing
+$WindowsFonts = [System.Drawing.Text.PrivateFontCollection]::new()
+Get-ChildItem -Path $SourceFolder -Include *.ttf, *.otf -Recurse -File |
+Copy-Item -Destination "$env:SystemRoot\Fonts" -Force -Confirm:$false -PassThru |
+ForEach-Object {
+WriteLog "Installing font file $_.name"
+$WindowsFonts.AddFontFile($_.fullname)
+$RegistryValue = @{
+Path = 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts'
+Name = $WindowsFonts.Families[-1].Name
+Value = $_.Fullname
+}
+$RemoveRegistry = "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts"
+Remove-ItemProperty -name $($WindowsFonts.Families[-1].Name) -path $RemoveRegistry
+New-ItemProperty @RegistryValue
 }
 
 # Download, extract, and clean up for Chrome
