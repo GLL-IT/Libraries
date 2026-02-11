@@ -16,6 +16,11 @@ $DownloadsFolder = "D:\Downloads"
 $OpenDyslexicfontLocation = "C:\Windows\Fonts\"
 $RegistertovoteLocation = "C:\Users\User\Desktop"
 
+# Font Install
+$FontFolder = "D:\Downloads\Files"
+$FontItem = Get-Item -Path $FontFolder
+$FontList = Get-ChildItem -Path "$FontItem\*" -Include ('*.fon','*.otf','*.ttc','*.ttf')
+
 # Function to download and extract bookmarks
 function DownloadAndExtract {
     param (
@@ -51,36 +56,16 @@ if (DownloadAndExtract -zipUrl $OpenDyslexicfontZip -downloadLocation $downloadO
         Write-Output "Successfully copied OpenDyslexicfont"
     } catch {
         Write-Host "Failed to copy OpenDyslexicfont: $_"
-    
-    }
-    CleanUpDownloads
+        }
 }
 
-#Might be needed to register the Font
-function WriteLog
-{
-Param ([string]$LogString)
-$Stamp = (Get-Date).toString("yyyy/MM/dd HH:mm:ss")
-$LogMessage = "$Stamp $LogString"
-Add-content $LogFile -value $LogMessage
-}
-$Logfile = "D:\Downloads\posh_font_install.log"
-$SourceFolder = "D:\Downloads\Files"
-Add-Type -AssemblyName System.Drawing
-$WindowsFonts = [System.Drawing.Text.PrivateFontCollection]::new()
-Get-ChildItem -Path $SourceFolder -Include *.ttf, *.otf -Recurse -File |
-Copy-Item -Destination "$env:SystemRoot\Fonts" -Force -Confirm:$false -PassThru |
-ForEach-Object {
-WriteLog "Installing font file $_.name"
-$WindowsFonts.AddFontFile($_.fullname)
-$RegistryValue = @{
-Path = 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts'
-Name = $WindowsFonts.Families[-1].Name
-Value = $_.Fullname
-}
-$RemoveRegistry = "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts"
-Remove-ItemProperty -name $($WindowsFonts.Families[-1].Name) -path $RemoveRegistry
-New-ItemProperty @RegistryValue
+# Copy over Fonts, add Registry entries and clean up for OpenDyslexicfont
+foreach ($Font in $FontList) {
+        Write-Host 'Installing font -' $Font.BaseName
+        Copy-Item $Font "C:\Windows\Fonts"
+        New-ItemProperty -Name $Font.BaseName -Path "HKLM:\Software\Microsoft\Windows NT\CurrentVersion\Fonts" -PropertyType string -Value $Font.name 
+        }
+        CleanUpDownloads
 }
 
 # Download, extract, and clean up for Chrome
