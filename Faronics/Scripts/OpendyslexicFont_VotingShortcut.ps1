@@ -10,18 +10,13 @@ $downloadRegistertovoteLocation = "D:\Downloads\Registertovote.zip"
 $extractLocation = "D:\Downloads\Files\"
 
 # Cleanup Downloads Folder
-$DownloadsFolder = "D:\Downloads"
+$DownloadsFolder = "D:\Downloads\"
 
 # Item locations
 $OpenDyslexicfontLocation = "C:\Windows\Fonts\"
 $RegistertovoteLocation = "C:\Users\User\Desktop"
 
-# Font Install
-$FontFolder = "D:\Downloads\Files"
-$FontItem = Get-Item -Path $FontFolder
-$FontList = Get-ChildItem -Path "$FontItem\*" -Include ('*.fon','*.otf','*.ttc','*.ttf')
-
-# Function to download and extract bookmarks
+# Function to download and extract Zip files
 function DownloadAndExtract {
     param (
         [string]$zipUrl,
@@ -42,55 +37,48 @@ function DownloadAndExtract {
 # Function to clean up download folder
 function CleanUpDownloads {
     try {
-        Get-ChildItem -Path $DownloadsFolder -File -Recurse | ForEach-Object { $_.Delete() }
+        Get-ChildItem -Path $DownloadsFolder -Recurse -Force | Remove-Item -Recurse -Force
         Write-Output "Successfully cleaned up downloads"
     } catch {
         Write-Host "Failed to clean up downloads: $_"
     }
 }
 
-# Download, extract, and clean up for OpenDyslexicfont
+# Download, extract OpenDyslexicfont
 if (DownloadAndExtract -zipUrl $OpenDyslexicfontZip -downloadLocation $downloadOpenDyslexicfontLocation -extractLocation $extractLocation) {
     try {
-        Copy-Item -Path "$extractLocation\*" -Destination $OpenDyslexicfontLocation -Recurse -Force -ErrorAction Stop -Verbose
+        Copy-Item -Path "$extractLocation\*" -Destination $OpenDyslexicfontLocation -Recurse -Force -ErrorAction Stop
         Write-Output "Successfully copied OpenDyslexicfont"
     } catch {
         Write-Host "Failed to copy OpenDyslexicfont: $_"
         }
 }
 
-# Copy over Fonts, add Registry entries and clean up for OpenDyslexicfont
+# Copy over Fonts, add Registry entries and clean up D:\Downloads
+$FontFolder = "D:\Downloads\Files"
+$FontItem = Get-Item -Path $FontFolder
+$FontList = Get-ChildItem -Path "$FontItem\*" -Include ('*.fon','*.otf','*.ttc','*.ttf')
+
 foreach ($Font in $FontList) {
         Write-Host 'Installing font -' $Font.BaseName
         Copy-Item $Font "C:\Windows\Fonts"
         New-ItemProperty -Name $Font.BaseName -Path "HKLM:\Software\Microsoft\Windows NT\CurrentVersion\Fonts" -PropertyType string -Value $Font.name 
         }
         CleanUpDownloads
-}
 
-# Download, extract, and clean up for Chrome
-if (DownloadAndExtract -zipUrl $ChromeZip -downloadLocation $downloadChromeLocation -extractLocation $extractLocation) {
-    try {
-        Copy-Item -Path "$extractLocation\Bookmarks" -Destination $ChromeLocation -Force -ErrorAction Stop
-        Write-Output "Successfully copied Chrome bookmarks"
+# Download voting.ico files to C:\Installation Files
+try {
+    Invoke-WebRequest -Uri https://github.com/GLL-IT/Libraries/raw/refs/heads/main/Faronics/Files/voting.ico -OutFile "C:\Installation Files\voting.ico" -ErrorAction Stop
+    Write-Output "Successfully downloaded voting.ico files to C:\Installation Files"
     } catch {
-    Write-Host "Failed to copy Chrome bookmarks: $_"
-    }
-    CleanUpDownloads
+    Write-Host "Failed to download voting.ico files to C:\Installation Files"
 }
 
-# Download Background Image and overwrite current background image file in C:\InstallationFiles
-#try {
-#    Invoke-WebRequest -Uri $BackgroundImage -OutFile $downloadBackgroudImageLocation -ErrorAction Stop
-#    Write-Output "Successfully downloaded Background Image to C:\InstallationFiles"
-#    } catch {
-#    Write-Host "Failed to download Background Image to C:\InstallationFiles"
-#}
 
-# Download UpdateWallpaper.ps1 script into C:\InstallationFiles
-#try {
-#    Invoke-WebRequest -Uri $UpdateWallpaperURL -OutFile $DownloadScriptLocation -ErrorAction Stop
-#    Write-Output "Successfully downloaded UpdateWallpaper Script to C:\InstallationFiles"
-#    } catch {
-#    Write-Error "Failed to download UpdateWallpaper Script to C:\InstallationFiles"
-#}
+# Download Register to vote URL to C:\Users\User\Desktop\
+try {
+    Invoke-WebRequest -Uri https://raw.githubusercontent.com/GLL-IT/Libraries/refs/heads/main/Faronics/Files/Register%20to%20vote.url -OutFile "C:\Users\User\Desktop\Register to vote.url" -ErrorAction Stop
+    Write-Output "Successfully copied Registertovote URL to C:\Users\User\Desktop"
+    } catch {
+    Write-Host "Failed to download Background Image to C:\InstallationFiles"
+}
