@@ -80,5 +80,5 @@ try {
     Invoke-WebRequest -Uri https://raw.githubusercontent.com/GLL-IT/Libraries/refs/heads/main/Faronics/Files/Register%20to%20vote.url -OutFile "C:\Users\User\Desktop\Register to vote.url" -ErrorAction Stop
     Write-Output "Successfully copied Registertovote URL to C:\Users\User\Desktop"
     } catch {
-    Write-Host "Failed to download Background Image to C:\InstallationFiles"
+    Write-Host "Failed to copy Registertovote URL to C:\Users\User\Desktop"
 }
