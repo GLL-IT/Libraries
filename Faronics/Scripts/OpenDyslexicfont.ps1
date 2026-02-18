@@ -1,3 +1,6 @@
+# Set TLS security to 1.2
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+
 # URLs of the zip files
 $OpenDyslexicfontZip = "https://github.com/GLL-IT/Libraries/raw/refs/heads/main/Faronics/Files/OpenDyslexic(Windows).zip"
 $RegistertovoteZip = "https://github.com/GLL-IT/Libraries/raw/refs/heads/main/Faronics/Files/Registertovote.zip"
