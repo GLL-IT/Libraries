@@ -1,0 +1,5 @@
+Set-Variable ProgressPreference SilentlyContinue ; Invoke-RestMethod -Uri "https://github.com/firebird5589/PrinchInstallers/raw/main/Beckenham Library-PCP" -OutFile "D:\Downloads\Beckenham Library-PCP"
+
+cmd.exe START /WAIT /c "D:\Downloads\Beckenham Library-PCP" /s
+
+Remove-Item -path "D:\Downloads\Beckenham Library-PCP.exe"
