@@ -9,7 +9,7 @@ $ipPrefix = $ipAddress -replace '(\d+\.\d+\.\d+)\.\d+', '$1'
 
 # Define a hashtable to map IP address prefixes to their corresponding actions
 $actions = @{
-    "10.82.65" = { Write-Output "Executed Princh Installer - Lincoln Central Library"; Set-Variable ProgressPreference SilentlyContinue ; $ScriptFromGitHub = Invoke-WebRequest https://github.com/firebird5589/PrinchInstallScripts/raw/main/PrinchInstall-LincolnCentral.ps1 ; Invoke-Expression $($ScriptFromGitHub.Content) }
+    "10.82.65" = { Write-Output "Executed Princh Installer - Lincoln Central Library"; Set-Variable ProgressPreference SilentlyContinue ; $ScriptFromGitHub = Invoke-WebRequest https://github.com/GLL-IT/Libraries/raw/refs/heads/main/Faronics/Scripts/PrinchInstallScripts/PrinchInstall-LincolnCentral.ps1 ; Invoke-Expression $($ScriptFromGitHub.Content) }
     "10.82.70" = { Write-Output "Executed Princh Installer - Boston Library"; Set-Variable ProgressPreference SilentlyContinue ; $ScriptFromGitHub = Invoke-WebRequest https://github.com/firebird5589/PrinchInstallScripts/raw/main/PrinchInstall-Boston.ps1 ; Invoke-Expression $($ScriptFromGitHub.Content) }
     "10.82.71" = { Write-Output "Executed Princh Installer - Gainsborough Library"; Set-Variable ProgressPreference SilentlyContinue ; $ScriptFromGitHub = Invoke-WebRequest https://github.com/firebird5589/PrinchInstallScripts/raw/main/PrinchInstall-Gainsborough.ps1 ; Invoke-Expression $($ScriptFromGitHub.Content) }
     "10.82.72" = { Write-Output "Executed Princh Installer - Louth Library"; Set-Variable ProgressPreference SilentlyContinue ; $ScriptFromGitHub = Invoke-WebRequest https://github.com/firebird5589/PrinchInstallScripts/raw/main/PrinchInstall-Louth.ps1 ; Invoke-Expression $($ScriptFromGitHub.Content) }
