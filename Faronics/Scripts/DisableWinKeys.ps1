@@ -3,7 +3,7 @@ Set-Variable ProgressPreference SilentlyContinue ; Invoke-RestMethod -Uri "https
 
 #Applying .reg file that sets the enable virtual desktop monitor in iCAM
 regedit /s D:\Documents\DisableWinKeys.reg
-~Start-Process -filepath "C:\windows\regedit.exe" -argumentlist "/s D:\Documents\DisableWinKeys.reg" - Does not apply when running through Faronics
+#Start-Process -filepath "C:\windows\regedit.exe" -argumentlist "/s D:\Documents\DisableWinKeys.reg" - Does not apply when running through Faronics
 
 #Delete reg file from D:\Documents folder
 Remove-Item -path D:\Documents\DisableWinKeys.reg
