@@ -1,0 +1,5 @@
+Set-Variable ProgressPreference SilentlyContinue ; Invoke-RestMethod -Uri "https://github.com/firebird5589/PrinchInstallers/raw/main/Slade%20Centre%20Library-PCP.exe" -OutFile "D:\Downloads\Slade Centre Library-PCP.exe"
+
+cmd.exe START /WAIT /c "D:\Downloads\Slade Centre Library-PCP.exe" /s
+
+Remove-Item -path "D:\Downloads\Slade Centre Library-PCP.exe"
