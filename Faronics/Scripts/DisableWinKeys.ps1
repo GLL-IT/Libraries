@@ -15,8 +15,6 @@ try {
 }
 
 #Delete reg file from D:\Documents folder
-Remove-Item -path D:\Documents\DisableWinKeys.reg
-
 try {
     Remove-Item -path D:\Documents\DisableWinKeys.reg
     Write-Output "Successfully deleted DisableWinKey.reg from D:\Documents]"
