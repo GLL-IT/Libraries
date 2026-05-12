@@ -1,0 +1,8 @@
+[ 
+{ "toplevel_name": "Useful bookmarks" }, 
+{ "name": "Soprano Live", "url": "https://soprano.librarymanagementcloud.co.uk/wandsworth/" }, 
+{ "name": "Catalogue Home", "url": "https://prism.librarymanagementcloud.co.uk/wandsworth/" }, 
+{ "name": "collectionHQ", "url": "https://login.collectionhq.com/" }, 
+{ "name": "Princh Admin", "url": "https://admp.princh.com/dashboard/history" } 
+{ "name": "BetterWorldBooks", "url": "https://clientportal.betterworldbooks.com/Account/Login" }
+]
