@@ -42,8 +42,8 @@ function CleanUpDownloads {
 if (DownloadAndExtract -zipUrl $TeamViewerZip -downloadLocation $downloadTeamViewerZipLocation -extractLocation $extractLocation) {
     try {
         New-Item -ItemType "Directory" -Path "C:\InstallationFiles\#WinKill\"
-        Copy-Item -Path "$extractLocation\#WillKill\*" -Exclude "WinKill.zip" -Destination $TeamViewerInstallLocation -Force -ErrorAction Stop
-        Write-Output "Successfully copied TeamViewer Files to C:\InstallationFiles\#WinKill"
+        Copy-Item -Path "$extractLocation\WinKill_0.3\*" -Exclude "WinKill.zip" -Destination $TeamViewerInstallLocation -Force -ErrorAction Stop
+        Write-Output "Successfully copied WinKill Files to C:\InstallationFiles\#WinKill"
     } catch {
         Write-Host "Failed to copy WinKill Zip Files: $_"
     }
@@ -53,7 +53,7 @@ if (DownloadAndExtract -zipUrl $TeamViewerZip -downloadLocation $downloadTeamVie
 # Create WinKill.lnk file
 try {
     New-Item -ItemType SymbolicLink -Path "C:\Users\User\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup" -Name "WinKill.lnk" -Value "C:\InstallationFiles\#WinKill\WinKill.exe"
-    Write-Output "Successfully created WinKill.lnk file"
+    Write-Output "Successfully created WinKill.lnk file in C:\Users\User\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup"
     } catch {
-    Write-Error "Failed to creat WinKill.lnk file"
+    Write-Error "Failed to create WinKill.lnk file in C:\Users\User\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup"
 }
