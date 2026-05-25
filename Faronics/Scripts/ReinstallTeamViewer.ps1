@@ -1,5 +1,5 @@
 # URLs of the zip files
-$TeamViewerZip = "https://www.dropbox.com/scl/fi/ptjh8956gvqruzwgwur0f/TeamViewer.zip?rlkey=c9agkry93kikhedg0lc6hfs7q&st=mfz62xnv&dl=1"
+$TeamViewerZip = "https://www.dropbox.com/scl/fi/4htz1fm4g6jfga0j76clh/TeamViewer.zip?rlkey=8g1ot2af1ioz67cltdv51225d&st=3eogmo40&dl=1"
 
 # Download location for TeamViewer zip file
 $downloadTeamViewerZipLocation = "D:\Downloads\TeamViewer.zip"
