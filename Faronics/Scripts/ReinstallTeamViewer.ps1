@@ -52,7 +52,7 @@ if (DownloadAndExtract -zipUrl $TeamViewerZip -downloadLocation $downloadTeamVie
 
 # Install TeamViewer
 try {
-    msiexec.exe /i "C:\InstallationFiles\#Teamviewer\TeamViewer_Host.msi" /qn CUSTOMCONFIGID=696qmdt ASSIGNMENTID=0001CoABChAalQgwWBgR8ZY-fTpz5EYXEigIACAAAgAJAJe55pzd1YznNoU3epPhqVJ_3b93nKP09Hya0r7wDYXcGkDNTfMkAGSEd4mOOa_LacEnQUqU8B6gOfwC-LngBEv3OD2o7afPw427tkWUiEODmSu00EKqWSrKHR0fdM89AmRGIAEQufrL5wg= SETTINGSFILE="C:\InstallationFiles\#Teamviewer\GLL_Libraries(nopw).tvopt" ADDLOCAL=ALL REMOVE=f.DesktopShortcut"
+    msiexec.exe /i '"C:\InstallationFiles\#Teamviewer\TeamViewer_Host.msi" /qn CUSTOMCONFIGID=696qmdt ASSIGNMENTID=0001CoABChAalQgwWBgR8ZY-fTpz5EYXEigIACAAAgAJAJe55pzd1YznNoU3epPhqVJ_3b93nKP09Hya0r7wDYXcGkDNTfMkAGSEd4mOOa_LacEnQUqU8B6gOfwC-LngBEv3OD2o7afPw427tkWUiEODmSu00EKqWSrKHR0fdM89AmRGIAEQufrL5wg= SETTINGSFILE="C:\InstallationFiles\#Teamviewer\GLL_Libraries(nopw).tvopt" ADDLOCAL=ALL REMOVE=f.DesktopShortcut"'
     Write-Output "Successfully installed TeamViewer"
     } catch {
     Write-Error "Failed to install TeamViewer"
