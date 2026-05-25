@@ -52,7 +52,7 @@ if (DownloadAndExtract -zipUrl $TeamViewerZip -downloadLocation $downloadTeamVie
 
 # Install TeamViewer
 try {
-    Start-Process C:\InstallationFiles\#Teamviewer\Teamviewer_Installer.bat
+    Start-Process C:\InstallationFiles\#Teamviewer\Teamviewer_Installer.bat -NoNewWindow -Wait
     Write-Output "Successfully installed TeamViewer"
     } catch {
     Write-Error "Failed to install TeamViewer"
