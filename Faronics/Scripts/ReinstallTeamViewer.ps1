@@ -49,3 +49,11 @@ if (DownloadAndExtract -zipUrl $TeamViewerZip -downloadLocation $downloadTeamVie
     }
     CleanUpDownloads
 }
+
+# Install TeamViewer
+try {
+    msiexec /i "C:\InstallationFiles\#Teamviewer\TeamViewer_Host.msi" /qn CUSTOMCONFIGID=696qmdt SETTINGSFILE="C:\InstallationFiles\#Teamviewer\GLL_Libraries(nopw).tvopt"
+    Write-Output "Successfully installed TeamViewer"
+    } catch {
+    Write-Error "Failed to install TeamViewer"
+}
