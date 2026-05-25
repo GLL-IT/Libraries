@@ -42,7 +42,7 @@ function CleanUpDownloads {
 if (DownloadAndExtract -zipUrl $TeamViewerZip -downloadLocation $downloadTeamViewerZipLocation -extractLocation $extractLocation) {
     try {
         New-Item -ItemType "Directory" -Path "C:\InstallationFiles\#Teamviewer\"
-        Copy-Item -Path "$extractLocation\#Teamviewer\*" -Destination $TeamViewerInstallLocation -Force -ErrorAction Stop
+        Copy-Item -Path "$extractLocation\#Teamviewer\*" -Exclude "TeamViewer.zip" -Destination $TeamViewerInstallLocation -Force -ErrorAction Stop
         Write-Output "Successfully copied TeamViewer Files to C:\InstallationFiles\#Teamviewer"
     } catch {
         Write-Host "Failed to copy TeamViewer Zip Files: $_"
