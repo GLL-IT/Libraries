@@ -1,2 +1,2 @@
-net localgroup Administrators User /delete
+net localgroup Administrators Wandsworth /delete
 shutdown -r -t 01
