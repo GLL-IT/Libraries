@@ -50,10 +50,18 @@ if (DownloadAndExtract -zipUrl $TeamViewerZip -downloadLocation $downloadTeamVie
     CleanUpDownloads
 }
 
-# Create WinKill.lnk file
+# Create WinKill.lnk file to User profile startup folder
 try {
     New-Item -ItemType SymbolicLink -Path "C:\Users\User\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup" -Name "WinKill.lnk" -Value "C:\InstallationFiles\#WinKill\WinKill.exe"
     Write-Output "Successfully created WinKill.lnk file in C:\Users\User\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup"
     } catch {
     Write-Error "Failed to create WinKill.lnk file in C:\Users\User\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup"
+}
+
+# Create WinKill.lnk file to Wandsworth profile startup folder
+try {
+    New-Item -ItemType SymbolicLink -Path "C:\Users\Wandsworth\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup" -Name "WinKill.lnk" -Value "C:\InstallationFiles\#WinKill\WinKill.exe"
+    Write-Output "Successfully created WinKill.lnk file in C:\Users\Wandsworth\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup"
+    } catch {
+    Write-Error "Failed to create WinKill.lnk file in C:\Users\Wandsworth\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup"
 }
