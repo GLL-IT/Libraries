@@ -1,5 +1,6 @@
 [ 
 { "toplevel_name": "Useful bookmarks" }, 
+{ "name": "GLL Shortcuts", "url": "https://glluk.sharepoint.com/sites/GLLHomePage/SitePages/GLL-Apps---URLs---Shortcuts.aspx.aspx" },
 { "name": "Soprano Live", "url": "https://soprano.librarymanagementcloud.co.uk/royalgreenwich/" }, 
 { "name": "Catalogue Home", "url": "https://prism.librarymanagementcloud.co.uk/royalgreenwich/" }, 
 { "name": "collectionHQ", "url": "https://login.collectionhq.com/" }, 
