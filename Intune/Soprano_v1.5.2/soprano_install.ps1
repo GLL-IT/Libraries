@@ -1,1 +1,1 @@
-./install.exe /S
+./SopranoReleaseBuild_1.5.2.exe /S /v/qn
