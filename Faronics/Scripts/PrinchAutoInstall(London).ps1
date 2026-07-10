@@ -47,7 +47,7 @@ $actions = @{
     "10.82.22." = { Write-Output "Executed Princh Installer - New Eltham Library"; Set-Variable ProgressPreference SilentlyContinue ; $ScriptFromGitHub = Invoke-WebRequest https://github.com/firebird5589/PrinchInstallScripts/raw/main/PrinchInstall-NewEltham.ps1 ; Invoke-Expression $($ScriptFromGitHub.Content) }
     "10.82.23." = { Write-Output "Executed Princh Installer - Eltham Library"; Set-Variable ProgressPreference SilentlyContinue ; $ScriptFromGitHub = Invoke-WebRequest https://github.com/firebird5589/PrinchInstallScripts/raw/main/PrinchInstall-Eltham.ps1 ; Invoke-Expression $($ScriptFromGitHub.Content) }
     "10.82.25." = { Write-Output "Executed Princh Installer - Woolwich Centre Library"; Set-Variable ProgressPreference SilentlyContinue ; $ScriptFromGitHub = Invoke-WebRequest https://github.com/firebird5589/PrinchInstallScripts/raw/main/PrinchInstall-WoolwichCentre.ps1 ; Invoke-Expression $($ScriptFromGitHub.Content) }
-    "10.82.26." = { Write-Output "Executed Princh Installer - Greenwich Centre Library"; Set-Variable ProgressPreference SilentlyContinue ; $ScriptFromGitHub = Invoke-WebRequest https://github.com/GLL-IT/Libraries/raw/refs/heads/main/Faronics/Scripts/PrinchInstallScripts/PrinchInstall-GreenwichCentre.ps1 ; Invoke-Expression $($ScriptFromGitHub.Content) }
+    "10.82.26." = { Write-Output "Executed Princh Installer - Greenwich Centre Library"; Set-Variable ProgressPreference SilentlyContinue ; $ScriptFromGitHub = Invoke-WebRequest https://github.com/GLL-IT/Libraries/raw/refs/heads/main/Faronics/Scripts/PrinchInstallScripts/PrinchInstall-GreenwichCentre.ps1 -UseBasicParsing ; Invoke-Expression $($ScriptFromGitHub.Content) }
   }
 
 # Function to check if the IP prefix matches any key in the hashtable
