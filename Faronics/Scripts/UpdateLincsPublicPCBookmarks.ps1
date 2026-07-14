@@ -1,7 +1,3 @@
-########################################################################################################################################
-# Originally set to add new bookmarks but recently adjusted to remove the PaperCut bookmark to go with the iCAM/PaperCut removal tasks #
-########################################################################################################################################
-
 # URLs of the zip files
 $ChromeZip = "https://github.com/GLL-IT/Libraries/raw/refs/heads/main/Faronics/Files/ChromeBookmarks.zip"
 $EdgeZip = "https://github.com/GLL-IT/Libraries/raw/refs/heads/main/Faronics/Files/EdgeBookmarks.zip"
