@@ -56,6 +56,9 @@ try {
     Write-Host "Failed to run Restore_Local_Group_Policy.vbs script"
 }
 
+# Wait for 20 seconds to allow Restore_Local_Group_Policy.vbs to complete before proceeding with the next steps
+timeout 20
+
 # Download Ease of Access shortcut from GitHub
 try {
     Set-Variable ProgressPreference SilentlyContinue ; Invoke-RestMethod -Uri "https://github.com/GLL-IT/Libraries/raw/refs/heads/main/Faronics/Files/EaseofAccess.lnk" -OutFile "D:\Downloads\Ease of Access.lnk"
@@ -66,7 +69,7 @@ try {
 
 # Copy Ease of Access shortcut to Taskbar
 try {
-    Copy-Item -Path "D:\Downloads\Ease of Access.lnk" -Destination "%AppData%\Microsoft\Internet Explorer\Quick Launch\User Pinned\TaskBar" -Force -ErrorAction Stop
+    Copy-Item -Path "D:\Downloads\Ease of Access.lnk" -Destination "C:\Users\User\AppData\Roaming\Microsoft\Internet Explorer\Quick Launch\User Pinned\TaskBar" -Force -ErrorAction Stop
     Write-Output "Successfully copied Ease of Access shortcut to Taskbar"
     } catch {
     Write-Host "Failed to copy Ease of Access shortcut to Taskbar"
