@@ -57,7 +57,7 @@ try {
 }
 
 # Wait for 20 seconds to allow Restore_Local_Group_Policy.vbs to complete before proceeding with the next steps
-timeout 20
+Start-Sleep -Seconds 20
 
 # Download Ease of Access shortcut from GitHub
 try {
