@@ -9,9 +9,8 @@ $extractLocation = "D:\Downloads\"
 
 # Destination for extracted GPO folder
 $gpoDestination = "C:\Users\Administrator\Desktop"
-$extractedGPOFolder = Join-Path $extractLocation "LincsPublicPCGPO(EaseofAccess)"
 
-# Function to download and extract LincsPublicPCGPO .zip file
+# Function to download and extract LincsPublicPCGPO.zip file
 function DownloadAndExtract {
     param (
         [string]$zipUrl,
@@ -32,8 +31,7 @@ function DownloadAndExtract {
 # Function to clean up download folder
 function CleanUpDownloads {
     try {
-        Get-ChildItem -Path $extractLocation -File -Recurse | ForEach-Object { $_.Delete() }
-        Write-Output "Successfully cleaned up downloads"
+        Remove-Item -Path $extractLocation\* -Recurse -Force
     } catch {
         Write-Host "Failed to clean up downloads: $_"
     }
@@ -42,8 +40,8 @@ function CleanUpDownloads {
 # Download, extract, and copy LincsPublicPCGPO folder to C:\Users\Administrator\Desktop
 if (DownloadAndExtract -zipUrl $GPOsZip -downloadLocation $downloadGPOLocation -extractLocation $extractLocation) {
     try {
-        Copy-Item -Path $extractedGPOFolder -Destination $gpoDestination -Recurse -Force -ErrorAction Stop
-        Write-Output "Successfully copied GPO folder"
+        Copy-Item -Path $extractLocation\* -Destination $gpoDestination -Exclude "LincsPublicPCGPO(EaseofAccess).zip" -Recurse -Force -ErrorAction Stop
+        Write-Output "Successfully copied GPO files to C:\Users\Administrator\Desktop"
     } catch {
         Write-Host "Failed to copy GPO folder: $_"
     }
@@ -90,14 +88,6 @@ try {
     Write-Host "Failed to apply TaskbarUpdate.reg"
 }
 
-# Apply the .reg file that updates the taskbar settings
-try {
-    Start-Process -filepath "C:\windows\regedit.exe" -argumentlist "/s D:\Downloads\TaskbarUpdate.reg"
-    Write-Output "Successfully applied TaskbarUpdate.reg"
-    } catch {
-    Write-Host "Failed to apply TaskbarUpdate.reg"
-}
-
 # Restart the Explorer process to apply changes
 try {
     Stop-Process -Name explorer -Force | Start-Process explorer.exe
@@ -106,10 +96,10 @@ try {
     Write-Host "Failed to restart Explorer process"
 }
 
-# Remove the .reg file from D:\Downloads
+# Clean up the D:\Downloads folder
 try {
-    Remove-Item -path D:\Downloads\TaskbarUpdate.reg
-    Write-Output "Successfully removed TaskbarUpdate.reg from D:\Downloads"
+    CleanUpDownloads
+    Write-Output "Successfully cleared D:\Downloads"
     } catch {
-    Write-Host "Failed to remove TaskbarUpdate.reg from D:\Downloads"
+    Write-Host "Failed to clear D:\Downloads"
 }
