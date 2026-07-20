@@ -50,14 +50,11 @@ if (DownloadAndExtract -zipUrl $GPOsZip -downloadLocation $downloadGPOLocation -
 
 # Run the Restore_Local_Group_Policy.vbs script to restore local group policy settings
 try {
-    cmd.exe /c "C:\Users\Administrator\Desktop\Restore_Local_Group_Policy.vbs" /NoLogo /B
+    Start-Process cmd.exe -ArgumentList '/c wscript.exe "C:\Users\Administrator\Desktop\Restore_Local_Group_Policy.vbs"' -Wait
     Write-Output "Successfully ran Restore_Local_Group_Policy.vbs script"
     } catch {
     Write-Host "Failed to run Restore_Local_Group_Policy.vbs script"
 }
-
-# Wait for 20 seconds to allow Restore_Local_Group_Policy.vbs to complete before proceeding with the next steps
-Start-Sleep -Seconds 20
 
 # Download Ease of Access shortcut from GitHub
 try {
