@@ -50,7 +50,7 @@ if (DownloadAndExtract -zipUrl $GPOsZip -downloadLocation $downloadGPOLocation -
 
 # Run the Restore_Local_Group_Policy.vbs script to restore local group policy settings
 try {
-    Start-Process cmd.exe -ArgumentList '/c wscript.exe "C:\Users\Administrator\Desktop\Restore_Local_Group_Policy.vbs"' -Wait
+    cmd.exe /c "C:\Users\Administrator\Desktop\Restore_Local_Group_Policy.vbs" /NoLogo /B
     Write-Output "Successfully ran Restore_Local_Group_Policy.vbs script"
     } catch {
     Write-Host "Failed to run Restore_Local_Group_Policy.vbs script"
