@@ -56,6 +56,9 @@ try {
     Write-Host "Failed to run Restore_Local_Group_Policy.vbs script"
 }
 
+# Wait for 20 seconds to ensure that the script has completed before proceeding
+Start-Sleep -Seconds 20
+
 # Download Ease of Access shortcut from GitHub
 try {
     Set-Variable ProgressPreference SilentlyContinue ; Invoke-RestMethod -Uri "https://github.com/GLL-IT/Libraries/raw/refs/heads/main/Faronics/Files/EaseofAccess.lnk" -OutFile "D:\Downloads\Ease of Access.lnk"
