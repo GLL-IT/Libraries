@@ -65,3 +65,19 @@ try {
     } catch {
     Write-Host "Failed to clear D:\Downloads"
 }
+
+# Open the London-NonAdminPolicy.msc file
+try {
+    Start-Process "C:\InstallationFiles\#GPOs\London-NonAdminPolicy.msc"
+    Write-Output "Successfully opened London-NonAdminPolicy.msc"
+    } catch {
+    Write-Host "Failed to open London-NonAdminPolicy.msc"
+}
+
+# Open the secpol.msc file
+try {
+    Start-Process secpol.msc
+    Write-Output "Successfully opened secpol.msc"
+    } catch {
+    Write-Host "Failed to open secpol.msc"
+}
