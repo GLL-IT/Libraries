@@ -93,7 +93,15 @@ try {
 
 # Restart the Explorer process to apply changes
 try {
-    Stop-Process -Name explorer -Force | Start-Process explorer.exe
+    $username = "User"
+Get-CimInstance Win32_Process -Filter "Name='explorer.exe'" |
+    Where-Object {
+        $owner = Invoke-CimMethod -InputObject $_ -MethodName GetOwner
+        $owner.User -eq $username
+    } |
+    ForEach-Object {
+        Stop-Process -Id $_.ProcessId -Force
+    }
     Write-Output "Restarted Explorer process"
     } catch {
     Write-Host "Failed to restart Explorer process"
