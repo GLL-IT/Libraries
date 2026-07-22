@@ -1,5 +1,33 @@
+# URLs of the zip files
+$GPOsZip = "https://github.com/GLL-IT/Libraries/raw/refs/heads/main/Faronics/Files/LincsPublicPCGPO(EaseofAccess).zip"
+
+# Download location for zip files
+$downloadGPOLocation = "D:\Downloads\LincsPublicPCGPO(EaseofAccess).zip"
+
 # Extraction location for zip files
 $extractLocation = "D:\Downloads\"
+
+# Destination for extracted GPO folder
+$gpoDestination = "C:\Users\User\Desktop"
+
+# Function to download and extract LincsPublicPCGPO.zip file
+function DownloadAndExtract {
+    param (
+        [string]$zipUrl,
+        [string]$downloadLocation,
+        [string]$extractLocation
+    )
+    try {
+        Set-Variable ProgressPreference SilentlyContinue ; Invoke-WebRequest -Uri $zipUrl -OutFile $downloadLocation -ErrorAction Stop
+        Expand-Archive -Path $downloadLocation -DestinationPath $extractLocation -ErrorAction Stop
+        Write-Output "Successfully downloaded and extracted Zip Files"
+    } catch {
+        Write-Error "Failed to download or extract ${zipUrl}: $_"
+        return $false
+    }
+    return $true
+}
+
 
 # Function to clean up download folder
 function CleanUpDownloads {
@@ -8,6 +36,17 @@ function CleanUpDownloads {
     } catch {
         Write-Host "Failed to clean up downloads: $_"
     }
+}
+
+# Download, extract, and copy LincsPublicPCGPO folder to C:\Users\User\Desktop
+if (DownloadAndExtract -zipUrl $GPOsZip -downloadLocation $downloadGPOLocation -extractLocation $extractLocation) {
+    try {
+        Copy-Item -Path $extractLocation\* -Destination $gpoDestination -Exclude "LincsPublicPCGPO(EaseofAccess).zip" -Recurse -Force -ErrorAction Stop
+        Write-Output "Successfully copied GPO files to C:\Users\User\Desktop"
+    } catch {
+        Write-Host "Failed to copy GPO folder: $_"
+    }
+    CleanUpDownloads
 }
 
 # Download Ease of Access shortcut from GitHub
@@ -64,14 +103,6 @@ try {
     Write-Output "Successfully cleared D:\Downloads"
     } catch {
     Write-Host "Failed to clear D:\Downloads"
-}
-
-# Open the London-NonAdminPolicy.msc file
-try {
-    Start-Process "C:\InstallationFiles\#GPOs\London-NonAdminPolicy.msc"
-    Write-Output "Successfully opened London-NonAdminPolicy.msc"
-    } catch {
-    Write-Host "Failed to open London-NonAdminPolicy.msc"
 }
 
 # Open the secpol.msc file
