@@ -8,7 +8,7 @@ try {
 
 # Download Learning and Research URL to C:\Users\User\Desktop\
 try {
-    Invoke-WebRequest -Uri https://raw.githubusercontent.com/GLL-IT/Libraries/refs/heads/main/Faronics/Files/OnlineResources.url -OutFile "C:\Users\Administrator\Desktop\Online Resources.url" -ErrorAction Stop
+    Invoke-WebRequest -Uri https://raw.githubusercontent.com/GLL-IT/Libraries/refs/heads/main/Faronics/Files/OnlineResources.url -OutFile "C:\Users\User\Desktop\Online Resources.url" -ErrorAction Stop
     Write-Output "Successfully copied Online Resources URL to C:\Users\User\Desktop"
     } catch {
     Write-Host "Failed to copy Online Resources URL to C:\Users\User\Desktop"
