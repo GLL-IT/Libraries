@@ -55,5 +55,5 @@ try {
     New-Item -ItemType SymbolicLink -Path "C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Startup" -Name "WinKill.lnk" -Value "C:\InstallationFiles\#WinKill\WinKill.exe"
     Write-Output "Successfully created WinKill.lnk file in Shell Common Startup Folder"
     } catch {
-    Write-Error "Failed to create WinKill.lnk file in C:\Users\User\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup"
+    Write-Error "Failed to create WinKill.lnk file in C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Startup"
 }
