@@ -3,11 +3,9 @@
 
 # URLs of the zip files
 $OpenDyslexicfontZip = "https://github.com/GLL-IT/Libraries/raw/refs/heads/main/Faronics/Files/OpenDyslexic(Windows).zip"
-$RegistertovoteZip = "https://github.com/GLL-IT/Libraries/raw/refs/heads/main/Faronics/Files/Registertovote.zip"
 
 # Download locations for zip files
 $downloadOpenDyslexicfontLocation = "D:\Downloads\OpenDyslexic(Windows).zip"
-$downloadRegistertovoteLocation = "D:\Downloads\Registertovote.zip"
 
 # Extraction location for zip files
 $extractLocation = "D:\Downloads\Files\"
@@ -17,7 +15,7 @@ $DownloadsFolder = "D:\Downloads\"
 
 # Item locations
 $OpenDyslexicfontLocation = "C:\Windows\Fonts\"
-$RegistertovoteLocation = "C:\Users\User\Desktop"
+# Removed unused variable $RegistertovoteLocation
 
 # Function to download and extract Zip files
 function DownloadAndExtract {
