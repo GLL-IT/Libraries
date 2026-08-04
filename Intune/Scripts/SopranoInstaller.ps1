@@ -7,7 +7,7 @@ $SopranoUserConfigFolder = "C:\Program Files (x86)\ESS\Soprano\UserConfigs\"
 # Variables for scheduled task
 $TaskName = "Check Security Group File & Copy Soprano User Config"
 $SLogonScriptPath = "C:\Program Files (x86)\ESS\Soprano\Scripts\CheckSecurityGroupFile_SopranoUserConfigFileCopy.ps1"
-$Action = New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-ExecutionPolicy -NoWindow -Bypass -NoProfile -File `"$SLogonScriptPath`""
+$Action = New-ScheduledTaskAction -Execute "conhost.exe" -Argument "--headless C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -noninteractive -NoProfile -executionPolicy bypass -File `"$SLogonScriptPath`""
 $Trigger = New-ScheduledTaskTrigger -AtLogOn
 $Principal = New-ScheduledTaskPrincipal -GroupID S-1-5-32-545 -RunLevel Highest
 
