@@ -1,4 +1,4 @@
-Set Chrome to D:\Downloads
+# Set Chrome to D:\Downloads #
 
 # Set Chrome download location
 $DownloadPath = "D:\Downloads"
@@ -26,7 +26,7 @@ New-ItemProperty `
 
 Write-Host "Chrome download location set to $DownloadPath"
 
-Set snipping tool to D:\Downloads
+# Set snipping tool to D:\Downloads #
 
 # Destination folder
 $NewPath = "D:\Downloads"
