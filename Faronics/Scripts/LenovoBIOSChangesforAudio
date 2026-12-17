@@ -1,0 +1,43 @@
+# Enter BIOS Supervisor Password securely
+$SecurePassword = Read-Host "Enter BIOS Password" -AsSecureString
+
+$BSTR = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($SecurePassword)
+
+try {
+    $BIOSPassword = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($BSTR)
+}
+finally {
+    [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($BSTR)
+}
+
+# Lenovo BIOS WMI interfaces
+$SetBIOS = Get-WmiObject -Namespace root\wmi -Class Lenovo_SetBiosSetting
+$SaveBIOS = Get-WmiObject -Namespace root\wmi -Class Lenovo_SaveBiosSettings
+
+# Password authentication
+$PasswordAuth = "$BIOSPassword,ascii,us"
+
+# Step 1: Enable Onboard Audio Controller
+$Result1 = $SetBIOS.SetBIOSSetting(
+    "OnboardAudioController,Enabled,$PasswordAuth"
+)
+
+Write-Host "Enable Onboard Audio: $($Result1.Return)"
+
+# Save first setting
+$Save1 = $SaveBIOS.SaveBIOSSettings($PasswordAuth)
+Write-Host "Save Audio Controller: $($Save1.Return)"
+
+# Step 2: Disable Internal Speaker
+$Result2 = $SetBIOS.SetBIOSSetting(
+    "InternalSpeaker,Disabled,$PasswordAuth"
+)
+
+Write-Host "Disable Internal Speaker: $($Result2.Return)"
+
+# Save second setting
+$Save2 = $SaveBIOS.SaveBIOSSettings($PasswordAuth)
+Write-Host "Save Internal Speaker: $($Save2.Return)"
+
+# Clear password variables
+Remove-Variable BIOSPassword,PasswordAuth -ErrorAction SilentlyContinue
