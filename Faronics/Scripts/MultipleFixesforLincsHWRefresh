@@ -44,9 +44,3 @@ Set-ItemProperty -Path $RegPath `
     -Value $NewPath
 
 Write-Host "Screenshots folder redirected to $NewPath"
-
-# Repair Paint #
-
-Get-AppxPackage -AllUsers *Microsoft.Paint* | ForEach-Object {
-    Add-AppxPackage -DisableDevelopmentMode -Register "$($_.InstallLocation)\AppxManifest.xml"
-}
