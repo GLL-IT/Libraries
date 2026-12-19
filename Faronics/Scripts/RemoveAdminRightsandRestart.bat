@@ -4,4 +4,4 @@ net localgroup Administrators Bromley /delete
 net localgroup Administrators Greenwich /delete
 net localgroup Administrators Lincolnshire /delete
 
-shutdown -r -t 01
+logoff
