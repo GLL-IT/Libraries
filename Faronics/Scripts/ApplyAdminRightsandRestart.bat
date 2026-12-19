@@ -4,4 +4,4 @@ net localgroup Administrators Bromley /add
 net localgroup Administrators Greenwich /add
 net localgroup Administrators Lincolnshire /add
 
-logoff
+shutdown -r -t 01
